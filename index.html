@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aerovia — Curated escapes</title><link rel="stylesheet" href="grid.css"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header id="home">
+<nav><a href="#home" class="brand"><svg width="40" height="34" viewBox="0 0 40 34"><path fill="#ddf492" d="M0 30 19 2l4 7-14 21zm14 0 11-17 14 17H29l-5-7-4 7z"/></svg>Aerovia</a>
+<a class="active" href="#home">Home</a><a href="#discover">Destinations</a><button onclick="showTrips()">My trips</button>
+<button id="theme" aria-label="Toggle dark mode"></button><button class="outline" onclick="savedOnly()"> <span id="heart"></span> Saved <span id="count"></span></button></nav>
+<div class="intro"><div class="label" id="country"></div><h1 id="title"></h1><p id="tagline"></p><button class="lime" onclick="details(slide)">Explore trip <span>↗</span></button><button id="surprise" onclick="surprise()">✧ Surprise me</button></div>
+<div class="controls"><button aria-label="Previous destination" onclick="feature(slide-1)">←</button><button aria-label="Next destination" onclick="feature(slide+1)">→</button><small id="number"></small><i></i>03</div>
+</header>
+<main><form id="search">
+<label><span data-icon="pin"></span>Destination<input id="place" placeholder="Where to?" list="places"><datalist id="places"></datalist></label>
+<label><span data-icon="date"></span>Departure<input type="date" id="date"></label>
+<label><span data-icon="people"></span>Travellers<select id="guests"></select></label>
+<button class="solid"><span data-icon="search"></span>Search trips</button></form>
+<section id="discover"><div class="label">The collection</div><div class="heading"><h2 id="heading">Popular escapes</h2><div id="filters"></div></div><div class="tools"><label>Budget per person · <output id="limit">Any</output><input type="range" id="budget" min="40000" max="85000" step="500" value="85000"></label><select id="sort" aria-label="Sort trips"><option value="0">Recommended</option><option value="4">Lowest price</option><option value="3">Shortest trip</option></select><button onclick="resetAll()">Reset</button><span id="matches" aria-live="polite"></span></div><div class="row gy-4" id="cards"></div></section>
+<footer>Aerovia · Travel booking <a href="#home">Back to top ↑</a></footer></main>
+<dialog><button class="close" aria-label="Close" onclick="this.parentNode.close()">×</button><article></article></dialog><aside id="tray" hidden></aside><div role="status" id="toast"></div></body></html>
